@@ -30,10 +30,17 @@ function Agents() {
   }, [])
 
   const handleCreateAgent = async () => {
-  if (!agentName.trim() || !agentEmail.trim()) {
-    alert("Please enter agent name and email.")
-    return
-  }
+if (!agentName.trim() || !agentEmail.trim()) {
+  alert("Please enter agent name and email.")
+  return
+}
+
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+if (!emailRegex.test(agentEmail.trim())) {
+  alert("Please enter a valid email address.")
+  return
+}
 
   try {
     const response = await fetch(

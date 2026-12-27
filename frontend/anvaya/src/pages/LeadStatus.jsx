@@ -73,7 +73,7 @@ const groupedLeads = statuses.map(status => ({
 
         {loading && <p>Loading leads...</p>}
         <div className="container mt-4">
-            <h2>Lead Status View</h2>
+            <h2 className="fw-bold text-center mb-2">Lead Status View</h2>
             <p>View and manage leads by their current status.</p>
 
             <div className="mb-3">

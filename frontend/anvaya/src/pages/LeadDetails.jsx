@@ -214,7 +214,7 @@ return (
   <div className="container mt-4">
 
     
-    <h2 className="mb-4">Lead Details</h2>
+    <h2 className="fw-bold text-center mb-2">Lead Details</h2>
 
     {isEditing ? (
   <div className="card p-4">

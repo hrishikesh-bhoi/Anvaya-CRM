@@ -165,8 +165,18 @@ try {
 
   return (
     <div className="container mt-4">
-      <div className="d-flex justify-content-between align-items-center">
-        <h2 className="mb-3">Leads Management</h2>
+      <div className="d-flex justify-content-between align-items-center mb-2">
+        <div>
+        <h2 className="fw-bold text-dark mb-2">Leads Management</h2>
+        <div
+        style={{
+        width: "220px",
+        height: "4px",
+        backgroundColor: "#6f42c1",
+        borderRadius: "5px"
+      }}>
+        </div>
+        </div>
 
         <button
         className="btn btn-primary"

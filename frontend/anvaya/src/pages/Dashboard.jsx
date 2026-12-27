@@ -32,8 +32,21 @@ fetchLeads()
 
   return (
     <div className="container mt-3">
-      <h2 className="mb-4">Dashboard</h2>
-      <p>Welcome to Anvaya CRM!</p>
+      <div className="text-center mb-4">
+      <h2 className="fw-bold text-dark mb-2">
+        Dashboard
+        </h2>
+<div
+  className="mx-auto mb-4"
+  style={{
+    width: "120px",
+    height: "4px",
+    backgroundColor: "#6f42c1",
+    borderRadius: "5px"
+  }}
+></div>
+</div>
+      <p className="text-center mb-4">Welcome to Anvaya CRM!</p>
       <div className="row mt-4">
         <div className="col-md-3 mb-3">
           <div className="card p-3 shadow-sm border-primary">
