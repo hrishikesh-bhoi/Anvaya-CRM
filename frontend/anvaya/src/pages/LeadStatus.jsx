@@ -1,23 +1,43 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 function LeadStatus() {
 
-    const [leads, setLeads] = useState([]);
-    const [loading, setLoading] = useState(true)
-    const [priorityFilter, setPriorityFilter] = useState("All");
-    const [agents, setAgents] = useState([]);
-    const [agentFilter, setAgentFilter] = useState("All");
-    const [sortOrder, setSortOrder] = useState("None")
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [leads, setLeads] = useState([]);
+  const [loading, setLoading] = useState(true)
+  const [priorityFilter, setPriorityFilter] = useState(searchParams.get("priority") || "All");
+  const [agents, setAgents] = useState([]);
+  const [agentFilter, setAgentFilter] = useState(searchParams.get("agent") || "All");
+  const [sortOrder, setSortOrder] = useState(searchParams.get("sort") || "None")
 
-    useEffect(() => {
-  const fetchLeads = async () => {
-    try {
-      const response = await fetch(
-        "https://major-project-2-eta.vercel.app/api/leads"
-      )
+  useEffect(() => {
+  const params = new URLSearchParams();
 
-      const result = await response.json()
+  if (priorityFilter !== "All") {
+    params.set("priority", priorityFilter);
+  }
+
+  if (agentFilter !== "All") {
+    params.set("agent", agentFilter);
+  }
+
+  if (sortOrder !== "None") {
+    params.set("sort", sortOrder);
+  }
+
+  setSearchParams(params, { replace: true });
+
+}, [priorityFilter, agentFilter, sortOrder, setSearchParams]);
+
+  useEffect(() => {
+    const fetchLeads = async () => {
+      try {
+        const response = await fetch(
+          "https://major-project-2-eta.vercel.app/api/leads"
+          )
+
+          const result = await response.json()
 
       if (response.ok) {
         setLeads(result.data.leads)
@@ -113,8 +133,8 @@ const groupedLeads = statuses.map(status => ({
   <label className="form-label mb-2">Sort by Time to Close: </label>
   <select className="form-select" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
     <option value="None">Default Order</option>
-    <option value="Ascending">Shortest First</option>
-    <option value="Descending">Longest First</option>
+    <option value="Ascending">Fewest Days to Close</option>
+    <option value="Descending">Most Days to close</option>
   </select>
 </div>
 

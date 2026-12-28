@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 function Leads() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [leads, setLeads] = useState([]);
   const [agentsList, setAgentsList] = useState([]);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [agentFilter, setAgentFilter] = useState("All");
-  const [sortOrder, setSortOrder] = useState("None");
-  const [timeSortOrder, setTimeSortOrder] = useState("None");
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
+  const [statusFilter, setStatusFilter] = useState(searchParams.get("status") || "All");
+  const [agentFilter, setAgentFilter] = useState(searchParams.get("agent") || "All");
+  const [sortOrder, setSortOrder] = useState(searchParams.get("sort") || "None");
+  const [timeSortOrder, setTimeSortOrder] = useState(searchParams.get("timeSort") || "None");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -19,6 +20,34 @@ function Leads() {
   const [priority, setPriority] = useState("Medium");
   const [timeToClose, setTimeToClose] = useState("");
   const [tags, setTags] = useState("");
+  
+
+  useEffect(() => {
+  const params = new URLSearchParams();
+
+  if (searchTerm.trim()) {
+    params.set("search", searchTerm);
+  }
+
+  if (statusFilter !== "All") {
+    params.set("status", statusFilter);
+  }
+
+  if (agentFilter !== "All") {
+    params.set("agent", agentFilter);
+  }
+
+  if (sortOrder !== "None") {
+    params.set("sort", sortOrder);
+  }
+
+  if (timeSortOrder !== "None") {
+    params.set("timeSort", timeSortOrder);
+  }
+
+  setSearchParams(params, { replace: true });
+
+}, [searchTerm, statusFilter, agentFilter, sortOrder, timeSortOrder, setSearchParams]);
 
   useEffect(() => {
     const fetchLeads = async () => {
@@ -99,15 +128,18 @@ return 0;
 });
 
 const handleCreateLead = async () => {
-  if (
-  !leadName.trim() ||
-  !source ||
-  !salesAgent ||
-  !timeToClose ||
-  Number(timeToClose) < 1 ||
-  !Number.isInteger(Number(timeToClose))
-) {
-  alert("Please fill all required fields correctly.");
+if (!leadName.trim() || !source || !salesAgent || !timeToClose) {
+  alert("Please fill all required fields.");
+  return;
+}
+
+if (Number(timeToClose) < 1) {
+  alert("Time to Close must be at least 1 day. Negative values are not allowed.");
+  return;
+}
+
+if (!Number.isInteger(Number(timeToClose))) {
+  alert("Time to Close must be a whole number.");
   return;
 }
 
@@ -347,8 +379,8 @@ try {
                   }}
                 >
                   <option value="None">Sort by Time to Close</option>
-                  <option value="Low">Shortest Time First</option>
-                  <option value="High">Longest Time First</option>
+                  <option value="Low">Fewest Days to Close</option>
+                  <option value="High">Most Days to Close</option>
                   </select>
 
       {loading ? (

@@ -1,25 +1,45 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 
 function SalesAgentView() {
 
-    const [agents, setAgents] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [leads, setLeads] = useState([])
-    const [statusFilter, setStatusFilter] = useState("All")
-    const [priorityFilter, setPriorityFilter] = useState("All")
-    const [sortOrder, setSortOrder] = useState("None");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [agents, setAgents] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [leads, setLeads] = useState([])
+  const [statusFilter, setStatusFilter] = useState(searchParams.get("status") || "All")
+  const [priorityFilter, setPriorityFilter] = useState(searchParams.get("priority") || "All")
+  const [sortOrder, setSortOrder] = useState(searchParams.get("sort") || "None");
 
-    useEffect(() => {
-        const fetchAgents = async () => {
-            try {
-                const response = await fetch(
-                    "https://major-project-2-eta.vercel.app/api/agents"
-                    );
+  useEffect(() => {
+  const params = new URLSearchParams();
 
-        const result = await response.json();
+  if (statusFilter !== "All") {
+    params.set("status", statusFilter);
+  }
 
-        if (response.ok) {
+  if (priorityFilter !== "All") {
+    params.set("priority", priorityFilter);
+  }
+
+  if (sortOrder !== "None") {
+    params.set("sort", sortOrder);
+  }
+
+  setSearchParams(params, { replace: true });
+
+}, [statusFilter, priorityFilter, sortOrder, setSearchParams]);
+
+  useEffect(() => {
+    const fetchAgents = async () => {
+      try {
+        const response = await fetch(
+          "https://major-project-2-eta.vercel.app/api/agents"
+          );
+
+          const result = await response.json();
+
+          if (response.ok) {
             setAgents(result.data.agents);
 
             const leadsResponse = await fetch(
@@ -81,8 +101,8 @@ function SalesAgentView() {
         onChange={(e) => setSortOrder(e.target.value)}
         >
           <option value="None">Default Order</option>
-          <option value="Ascending">Shortest First</option>
-          <option value="Descending">Longest First</option>
+          <option value="Ascending">Fewest Days to Close</option>
+          <option value="Descending">Most Days to Close</option>
         </select>
       </div>
 
